@@ -5,17 +5,23 @@ import numpy as np
 import pandas as pd
 import logging
 
-from mlmc.utils.plot import set_plot_style, NATURE, LINEWIDTH_SIZE, MARKERS, format_scientific
+from mlmc.utils.paths import DATA_ROOT, PLOT_ROOT
+from mlmc.utils.plot import set_plot_style, save_figure, NATURE, LINEWIDTH_SIZE, MARKERS, format_scientific
 
-DATA_DIR = Path("../data/asian_option")
-PLOT_DIR = Path("../plots/asian_option")
-PLOT_DIR.mkdir(exist_ok=True, parents=True)
+DATA_DIR = DATA_ROOT / "asian_option"
+PLOT_DIR = PLOT_ROOT / "asian_option"
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 
-def main(nsamp_pilot: int, nlevels_pilot: int, coeffs: str="estimated", usetex: bool = False) -> None:
+def main(
+    nsamp_pilot: int,
+    nlevels_pilot: int,
+    coeffs: str = "estimated",
+    usetex: bool = False,
+    png: bool = False,
+) -> None:
     fp = DATA_DIR / f"mlmc-nsamp_pilot={nsamp_pilot}_nlevels_pilot={nlevels_pilot}_coeffs={coeffs}.csv"
     df = pd.read_csv(fp)
 
@@ -74,12 +80,7 @@ def main(nsamp_pilot: int, nlevels_pilot: int, coeffs: str="estimated", usetex: 
     ax_variance.set_xscale("linear")
     ax_variance.legend(loc="best")
 
-    fn = (
-        PLOT_DIR
-        / f"mlmc_pilot-nsamp_pilot={nsamp_pilot}_nlevels_pilot={nlevels_pilot}.pdf"
-    )
-    fig_pilot.savefig(fn)
-    logger.info(f"Plot saved to {fn}")
+    save_figure(fig_pilot, "asian_mlmc_pilot", PLOT_DIR, png=png)
 
     fig_cpu = plt.figure(figsize=LINEWIDTH_SIZE, constrained_layout=True)
     ax_cpu = fig_cpu.subplots(1, 1)
@@ -89,12 +90,7 @@ def main(nsamp_pilot: int, nlevels_pilot: int, coeffs: str="estimated", usetex: 
     ax_cpu.set_ylabel("CPU time [s]")
     ax_cpu.legend(loc="best")
 
-    fn = (
-        PLOT_DIR
-        / f"mlmc_cpu-nsamp_pilot={nsamp_pilot}_nlevels_pilot={nlevels_pilot}.pdf"
-    )
-    fig_cpu.savefig(fn)
-    logger.info(f"Plot saved to {fn}")
+    save_figure(fig_cpu, "asian_mlmc_cpu", PLOT_DIR, png=png)
 
     fig_levels = plt.figure(figsize=LINEWIDTH_SIZE, constrained_layout=True)
     ax_levels = fig_levels.subplots(1, 1)
@@ -115,12 +111,7 @@ def main(nsamp_pilot: int, nlevels_pilot: int, coeffs: str="estimated", usetex: 
     ax_levels.legend(loc="lower right", ncols=2, title="target precision $\\varepsilon$")
     ax_levels.set_ylim(1e-2, 1e8)
 
-    fn = (
-        PLOT_DIR
-        / f"mlmc_levels-nsamp_pilot={nsamp_pilot}_nlevels_pilot={nlevels_pilot}.pdf"
-    )
-    fig_levels.savefig(fn)
-    logger.info(f"Plot saved to {fn}")
+    save_figure(fig_levels, "asian_mlmc_levels", PLOT_DIR, png=png)
 
     fig_cost = plt.figure(figsize=LINEWIDTH_SIZE, constrained_layout=True)
     ax_cost = fig_cost.subplots(1, 1)
@@ -169,12 +160,7 @@ def main(nsamp_pilot: int, nlevels_pilot: int, coeffs: str="estimated", usetex: 
     l = [l[2], l[3], l[0], l[1]]
     ax_cost.legend(h, l, loc="best", ncols=2)
 
-    fn = (
-        PLOT_DIR
-        / f"mlmc_cost-nsamp_pilot={nsamp_pilot}_nlevels_pilot={nlevels_pilot}.pdf"
-    )
-    fig_cost.savefig(fn)
-    logger.info(f"Plot saved to {fn}")
+    save_figure(fig_cost, "asian_mlmc_cost", PLOT_DIR, png=png)
 
 
 if __name__ == "__main__":
@@ -210,6 +196,10 @@ if __name__ == "__main__":
             alpha and beta or the results from a fixed value""",
     )
 
+    parser.add_argument(
+        "--png", action="store_true", help="Also write a PNG copy to docs/figures"
+    )
+
     args = parser.parse_args()
-    main(args.nsamp_pilot, args.nlevels_pilot, args.coeffs, args.usetex)
+    main(args.nsamp_pilot, args.nlevels_pilot, args.coeffs, args.usetex, args.png)
 

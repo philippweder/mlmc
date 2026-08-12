@@ -6,8 +6,9 @@ from tqdm import tqdm
 
 from mlmc.core.options import AsianOption
 from mlmc.core.estimators import coarse_fine_mc, standard_mc, two_level_mc
+from mlmc.utils.paths import DATA_ROOT
 
-DATA_DIR = Path("../data/asian_option")
+DATA_DIR = DATA_ROOT / "asian_option"
 DATA_DIR.mkdir(exist_ok=True, parents=True)
 
 

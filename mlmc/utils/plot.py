@@ -1,10 +1,15 @@
 import math
+from pathlib import Path
 import matplotlib as mpl
 from cycler import cycler
 
 import logging
 
+from mlmc.utils.paths import FIGURE_ROOT
+
 logger = logging.getLogger(__name__)
+
+PNG_DPI = 150
 
 # define names for plot styles
 NATURE = "nature"
@@ -175,6 +180,30 @@ def set_plot_style(color_style=SIAM, usetex=False):
         mpl.rcParams['text.latex.preamble'] = r'\usepackage{amsmath, amssymb}'
         mpl.rcParams["text.usetex"] = usetex
         mpl.rcParams["font.family"] = "serif"
+
+
+def save_figure(fig, name: str, plot_dir: Path, png: bool = False) -> None:
+    """
+    Save a figure as `<plot_dir>/<name>.pdf`, and optionally also as a
+    `<FIGURE_ROOT>/<name>.png` for display on GitHub, which does not render
+    PDFs inline.
+
+    Parameters:
+    fig: The matplotlib figure to save.
+    name (str): File name without extension.
+    plot_dir (Path): Directory for the PDF.
+    png (bool): If True, additionally write a PNG at PNG_DPI dots per inch.
+    """
+    plot_dir.mkdir(exist_ok=True, parents=True)
+    pdf_path = plot_dir / f"{name}.pdf"
+    fig.savefig(pdf_path)
+    logger.info(f"Plot saved to {pdf_path}")
+
+    if png:
+        FIGURE_ROOT.mkdir(exist_ok=True, parents=True)
+        png_path = FIGURE_ROOT / f"{name}.png"
+        fig.savefig(png_path, dpi=PNG_DPI)
+        logger.info(f"Plot saved to {png_path}")
 
 
 def format_scientific(x: float, f_mantissa: int = 2) -> str:

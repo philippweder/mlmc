@@ -10,11 +10,12 @@ import time
 from mlmc.core.estimators import mlmc, standard_mc
 from mlmc.core.options import BarrierOption
 from mlmc.core.helpers import compute_optimal_samps, mlmc_pilot
+from mlmc.utils.paths import DATA_ROOT
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-DATA_DIR = Path("../data/barrier_option")
+DATA_DIR = DATA_ROOT / "barrier_option"
 DATA_DIR.mkdir(exist_ok=True, parents=True)
 
 

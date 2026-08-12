@@ -4,14 +4,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from mlmc.utils.plot import set_plot_style, NATURE, STYLES, LINEWIDTH_SIZE
+from mlmc.utils.paths import DATA_ROOT, PLOT_ROOT
+from mlmc.utils.plot import set_plot_style, save_figure, NATURE, STYLES, LINEWIDTH_SIZE
 
-DATA_DIR = Path("../data/asian_option")
-PLOT_DIR = Path("../plots/asian_option")
-PLOT_DIR.mkdir(exist_ok=True, parents=True)
+DATA_DIR = DATA_ROOT / "asian_option"
+PLOT_DIR = PLOT_ROOT / "asian_option"
 
 
-def main(nsteps_coarse: int, style: str = NATURE, usetex: bool = False) -> None:
+def main(
+    nsteps_coarse: int,
+    style: str = NATURE,
+    usetex: bool = False,
+    png: bool = False,
+) -> None:
 
     df = pd.read_csv(DATA_DIR / f"nsamp_variation_nsteps_coarse={nsteps_coarse}.csv")
     bias = df["bias"]
@@ -45,9 +50,7 @@ def main(nsteps_coarse: int, style: str = NATURE, usetex: bool = False) -> None:
     l = l[1:] + [l[0]]
     ax_bias.legend(h, l, loc="best")
 
-    fn = f"nsamp_variation-bias-nsteps_coarse={nsteps_coarse}.pdf"
-    fig_bias.savefig(PLOT_DIR / fn)
-    print(f"Plot saved to {PLOT_DIR / fn}")
+    save_figure(fig_bias, "asian_nsamp_variation_bias", PLOT_DIR, png=png)
 
     fig_var = plt.figure(figsize=LINEWIDTH_SIZE, layout="constrained")
     ax_var = fig_var.subplots(1, 1)
@@ -72,9 +75,7 @@ def main(nsteps_coarse: int, style: str = NATURE, usetex: bool = False) -> None:
     l = l[1:] + [l[0]]
     ax_var.legend(h, l, loc="best", ncols=3, fontsize=8)
 
-    fn = f"nsamp_variation-variance-nsteps_coarse={nsteps_coarse}.pdf"
-    fig_var.savefig(PLOT_DIR / fn)
-    print(f"Plot saved to {PLOT_DIR / fn}")
+    save_figure(fig_var, "asian_nsamp_variation_variance", PLOT_DIR, png=png)
 
 
 if __name__ == "__main__":
@@ -90,6 +91,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--usetex", action="store_true", help="Use LaTeX for text rendering"
     )
+    parser.add_argument(
+        "--png", action="store_true", help="Also write a PNG copy to docs/figures"
+    )
     args = parser.parse_args()
 
-    main(args.nsteps_coarse, args.style, args.usetex)
+    main(args.nsteps_coarse, args.style, args.usetex, args.png)

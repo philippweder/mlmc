@@ -6,17 +6,22 @@ import numpy as np
 import pandas as pd
 import logging
 
-from mlmc.utils.plot import set_plot_style, NATURE, STYLES, LINEWIDTH_SIZE
+from mlmc.utils.paths import DATA_ROOT, PLOT_ROOT
+from mlmc.utils.plot import set_plot_style, save_figure, NATURE, STYLES, LINEWIDTH_SIZE
 
-DATA_DIR = Path("../data/asian_option")
-PLOT_DIR = Path("../plots/asian_option")
-PLOT_DIR.mkdir(exist_ok=True, parents=True)
+DATA_DIR = DATA_ROOT / "asian_option"
+PLOT_DIR = PLOT_ROOT / "asian_option"
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 
-def main(nsamp_pilot: int, style: str = NATURE, usetex: bool = False) -> None:
+def main(
+    nsamp_pilot: int,
+    style: str = NATURE,
+    usetex: bool = False,
+    png: bool = False,
+) -> None:
 
     df = pd.read_csv(DATA_DIR / f"two_level_nsamp_pilot={nsamp_pilot}.csv")
     optimal_ratio = df["optimal_ratio"]
@@ -61,9 +66,7 @@ def main(nsamp_pilot: int, style: str = NATURE, usetex: bool = False) -> None:
     ax_conv.yaxis.set_minor_formatter(formatter)
     ax_conv.yaxis.set_major_formatter(formatter)
 
-    fn = PLOT_DIR / f"two_level-conv_nsamp_pilot={nsamp_pilot}.pdf"
-    fig_conv.savefig(fn)
-    print(f"Saved figure to {fn}")
+    save_figure(fig_conv, "asian_two_level_convergence", PLOT_DIR, png=png)
 
     fig_var = plt.figure(
         figsize=(LINEWIDTH_SIZE[0] * 0.6, LINEWIDTH_SIZE[1]), constrained_layout=True
@@ -87,9 +90,7 @@ def main(nsamp_pilot: int, style: str = NATURE, usetex: bool = False) -> None:
     h, l = ax_var.get_legend_handles_labels()
     ax_var.legend(h[::-1], l[::-1], loc="lower left", ncols=1)
 
-    fn = PLOT_DIR / f"two_level-var_nsamp_pilot={nsamp_pilot}.pdf"
-    fig_var.savefig(fn)
-    print(f"Saved figure to {fn}")
+    save_figure(fig_var, "asian_two_level_variance", PLOT_DIR, png=png)
 
     fig_ratio = plt.figure(
         figsize=(LINEWIDTH_SIZE[0] * 0.4, LINEWIDTH_SIZE[1]), constrained_layout=True
@@ -105,9 +106,7 @@ def main(nsamp_pilot: int, style: str = NATURE, usetex: bool = False) -> None:
     ax_ratio.set_xticklabels(["$N_1 / N_0$"])
     ax_ratio.set_xlabel("DUMMY", color="white")
 
-    fn = PLOT_DIR / f"two_level-ratio_nsamp_pilot={nsamp_pilot}.pdf"
-    fig_ratio.savefig(fn)
-    print(f"Saved figure to {fn}")
+    save_figure(fig_ratio, "asian_two_level_ratio", PLOT_DIR, png=png)
 
 
 if __name__ == "__main__":
@@ -123,6 +122,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--usetex", action="store_true", help="Use LaTeX for text rendering"
     )
+    parser.add_argument(
+        "--png", action="store_true", help="Also write a PNG copy to docs/figures"
+    )
     args = parser.parse_args()
 
-    main(args.nsamp_pilot, args.style, args.usetex)
+    main(args.nsamp_pilot, args.style, args.usetex, args.png)
