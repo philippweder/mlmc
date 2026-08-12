@@ -4,11 +4,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from mlmc.utils.paths import DATA_ROOT, PLOT_ROOT
+from mlmc.utils.paths import project_root
 from mlmc.utils.plot import set_plot_style, save_figure, NATURE, STYLES, LINEWIDTH_SIZE
 
-DATA_DIR = DATA_ROOT / "asian_option"
-PLOT_DIR = PLOT_ROOT / "asian_option"
+ROOT = project_root(__file__)
+DATA_DIR = ROOT / "data" / "asian_option"
+PLOT_DIR = ROOT / "plots" / "asian_option"
+FIGURE_DIR = ROOT / "docs" / "figures"
 
 
 def main(
@@ -50,7 +52,7 @@ def main(
     l = l[1:] + [l[0]]
     ax_bias.legend(h, l, loc="best")
 
-    save_figure(fig_bias, "asian_nsamp_variation_bias", PLOT_DIR, png=png)
+    save_figure(fig_bias, "asian_nsamp_variation_bias", PLOT_DIR, FIGURE_DIR if png else None)
 
     fig_var = plt.figure(figsize=LINEWIDTH_SIZE, layout="constrained")
     ax_var = fig_var.subplots(1, 1)
@@ -75,7 +77,7 @@ def main(
     l = l[1:] + [l[0]]
     ax_var.legend(h, l, loc="best", ncols=3, fontsize=8)
 
-    save_figure(fig_var, "asian_nsamp_variation_variance", PLOT_DIR, png=png)
+    save_figure(fig_var, "asian_nsamp_variation_variance", PLOT_DIR, FIGURE_DIR if png else None)
 
 
 if __name__ == "__main__":

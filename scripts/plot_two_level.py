@@ -6,11 +6,13 @@ import numpy as np
 import pandas as pd
 import logging
 
-from mlmc.utils.paths import DATA_ROOT, PLOT_ROOT
+from mlmc.utils.paths import project_root
 from mlmc.utils.plot import set_plot_style, save_figure, NATURE, STYLES, LINEWIDTH_SIZE
 
-DATA_DIR = DATA_ROOT / "asian_option"
-PLOT_DIR = PLOT_ROOT / "asian_option"
+ROOT = project_root(__file__)
+DATA_DIR = ROOT / "data" / "asian_option"
+PLOT_DIR = ROOT / "plots" / "asian_option"
+FIGURE_DIR = ROOT / "docs" / "figures"
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -66,7 +68,7 @@ def main(
     ax_conv.yaxis.set_minor_formatter(formatter)
     ax_conv.yaxis.set_major_formatter(formatter)
 
-    save_figure(fig_conv, "asian_two_level_convergence", PLOT_DIR, png=png)
+    save_figure(fig_conv, "asian_two_level_convergence", PLOT_DIR, FIGURE_DIR if png else None)
 
     fig_var = plt.figure(
         figsize=(LINEWIDTH_SIZE[0] * 0.6, LINEWIDTH_SIZE[1]), constrained_layout=True
@@ -90,7 +92,7 @@ def main(
     h, l = ax_var.get_legend_handles_labels()
     ax_var.legend(h[::-1], l[::-1], loc="lower left", ncols=1)
 
-    save_figure(fig_var, "asian_two_level_variance", PLOT_DIR, png=png)
+    save_figure(fig_var, "asian_two_level_variance", PLOT_DIR, FIGURE_DIR if png else None)
 
     fig_ratio = plt.figure(
         figsize=(LINEWIDTH_SIZE[0] * 0.4, LINEWIDTH_SIZE[1]), constrained_layout=True
@@ -106,7 +108,7 @@ def main(
     ax_ratio.set_xticklabels(["$N_1 / N_0$"])
     ax_ratio.set_xlabel("DUMMY", color="white")
 
-    save_figure(fig_ratio, "asian_two_level_ratio", PLOT_DIR, png=png)
+    save_figure(fig_ratio, "asian_two_level_ratio", PLOT_DIR, FIGURE_DIR if png else None)
 
 
 if __name__ == "__main__":

@@ -5,11 +5,13 @@ import numpy as np
 import pandas as pd
 import logging
 
-from mlmc.utils.paths import DATA_ROOT, PLOT_ROOT
+from mlmc.utils.paths import project_root
 from mlmc.utils.plot import set_plot_style, save_figure, NATURE, LINEWIDTH_SIZE, MARKERS, format_scientific
 
-DATA_DIR = DATA_ROOT / "barrier_option"
-PLOT_DIR = PLOT_ROOT / "barrier_option"
+ROOT = project_root(__file__)
+DATA_DIR = ROOT / "data" / "barrier_option"
+PLOT_DIR = ROOT / "plots" / "barrier_option"
+FIGURE_DIR = ROOT / "docs" / "figures"
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
@@ -83,7 +85,7 @@ def main(
     ax_bias.set_xticks(levels)
     ax_bias.set_xticklabels([f"${l}$" for l in levels])
 
-    save_figure(fig_pilot, "barrier_mlmc_pilot", PLOT_DIR, png=png)
+    save_figure(fig_pilot, "barrier_mlmc_pilot", PLOT_DIR, FIGURE_DIR if png else None)
 
     fig_cpu = plt.figure(figsize=LINEWIDTH_SIZE, constrained_layout=True)
     ax_cpu = fig_cpu.subplots(1, 1)
@@ -93,7 +95,7 @@ def main(
     ax_cpu.set_ylabel("CPU time [s]")
     ax_cpu.legend(loc="best")
 
-    save_figure(fig_cpu, "barrier_mlmc_cpu", PLOT_DIR, png=png)
+    save_figure(fig_cpu, "barrier_mlmc_cpu", PLOT_DIR, FIGURE_DIR if png else None)
 
     fig_levels = plt.figure(figsize=LINEWIDTH_SIZE, constrained_layout=True)
     ax_levels = fig_levels.subplots(1, 1)
@@ -114,7 +116,7 @@ def main(
     ax_levels.legend(loc="lower right", ncols=2, title="target precision $\\varepsilon$")
     ax_levels.set_ylim(1e0, 1e6)
 
-    save_figure(fig_levels, "barrier_mlmc_levels", PLOT_DIR, png=png)
+    save_figure(fig_levels, "barrier_mlmc_levels", PLOT_DIR, FIGURE_DIR if png else None)
 
     fig_cost = plt.figure(figsize=LINEWIDTH_SIZE, constrained_layout=True)
     ax_cost = fig_cost.subplots(1, 1)
@@ -167,7 +169,7 @@ def main(
     l = [l[2], l[3], l[0], l[1]]
     ax_cost.legend(h, l, loc="best", ncols=2)
 
-    save_figure(fig_cost, "barrier_mlmc_cost", PLOT_DIR, png=png)
+    save_figure(fig_cost, "barrier_mlmc_cost", PLOT_DIR, FIGURE_DIR if png else None)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(

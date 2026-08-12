@@ -1,10 +1,21 @@
 from pathlib import Path
 
-# Project root, resolved from this file, so that the scripts read and write the
-# same directories no matter which working directory they are called from.
-ROOT = Path(__file__).resolve().parents[2]
 
-DATA_ROOT = ROOT / "data"
-PLOT_ROOT = ROOT / "plots"
-# PNG copies live here because GitHub does not render PDFs inline
-FIGURE_ROOT = ROOT / "docs" / "figures"
+def project_root(script_file: str) -> Path:
+    """
+    Locate the project root from a script in scripts/.
+
+    Resolve from the calling script rather than from this module: mlmc itself
+    may be installed into site-packages, in which case a path derived from this
+    file would point inside the installed package. The scripts are always run
+    from a checkout, so they are the reliable anchor. Resolving this way also
+    means a script writes to the same place no matter which working directory
+    it is called from.
+
+    Parameters:
+    script_file (str): The __file__ of a script in scripts/.
+
+    Returns:
+    Path: The project root directory.
+    """
+    return Path(script_file).resolve().parents[1]
