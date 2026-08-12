@@ -3,6 +3,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import logging
 
 from mlmc.utils.paths import project_root
 from mlmc.utils.plot import set_plot_style, save_figure, NATURE, STYLES, LINEWIDTH_SIZE
@@ -11,6 +12,9 @@ ROOT = project_root(__file__)
 DATA_DIR = ROOT / "data" / "asian_option"
 PLOT_DIR = ROOT / "plots" / "asian_option"
 FIGURE_DIR = ROOT / "docs" / "figures"
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
 
 def main(
