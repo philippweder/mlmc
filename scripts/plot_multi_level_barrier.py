@@ -54,7 +54,7 @@ def main(
     ax_bias.loglog(
         levels,
         E0 / (2 ** (alpha * levels)),
-        label="$\\Tilde{E}_0 2^{-\\alpha\ell}$",
+        label="$\\tilde{E}_0 2^{-\\alpha\ell}$",
         ls="--",
         color="black",
     )
@@ -69,7 +69,7 @@ def main(
     ax_variance.loglog(
         levels,
         V0 / (2 ** (beta * levels)),
-        label="$\\Tilde{V}_0 2^{-\\beta\ell}$",
+        label="$\\tilde{V}_0 2^{-\\beta\ell}$",
         ls="--",
         color="black",
     )
