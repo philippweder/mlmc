@@ -19,13 +19,9 @@ This was a joint project for **MATH-414 Stochastic Simulation** at EPFL
 | **Philipp Weder** | philipp.weder@epfl.ch |
 | **Margot Coste-Sarguet** | margot.coste-sarguet@epfl.ch |
 
-All three of us wrote [`report.pdf`](report.pdf) and worked on the estimators
-and experiments together. From the commit history: Giorgio wrote the first
-end-to-end pricing script the package grew out of; Margot introduced the
-coupling of the coarse and fine paths that the multilevel method depends on,
-wrote the importance-sampling estimator, and produced the multilevel figures
-for the Asian option; Philipp refactored the code into the `mlmc` package and
-built the plotting and experiment drivers.
+We worked on all of it together — the estimators, the experiments and
+[`report.pdf`](report.pdf) — and contributed equally. The authors are listed
+in the order used in the report.
 
 ## What is implemented
 
