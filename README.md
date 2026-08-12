@@ -148,6 +148,19 @@ python scripts/multi_level_asian.py
 python scripts/plot_multi_level_asian.py
 ```
 
+Note that the default accuracies go down to `eps = 1e-5`, and the reference
+run this is compared against is a *standard* Monte Carlo estimate at the same
+accuracy. That is the point of the experiment, but it is also why it is
+expensive: at `eps = 1e-5` the reference alone needs about 64 million paths of
+320 steps, which is a few hundred gigabytes of memory, and it will be killed
+on an ordinary machine. The three coarsest accuracies reproduce the shape of
+the result in a couple of minutes:
+
+```
+python scripts/multi_level_asian.py --eps 1e-4 5e-4 1e-3
+python scripts/plot_multi_level_asian.py
+```
+
 ### Multilevel estimator, barrier option (report section V)
 
 ```
