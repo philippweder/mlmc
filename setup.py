@@ -1,11 +1,11 @@
 from setuptools import setup, find_packages
 
 setup(
-    name='mlmc',       # Replace with your package name
-    version='0.1',                  # Package version
-    author='Philipp Weder',             # Author name
-    author_email='wederphil@gmail.com',  # Author email
-    description='Implementation of the multi-level Monte Carlo method for option pricing',  # Short description
+    name='mlmc',
+    version='0.1',
+    author='Giorgio Milani, Philipp Weder, Margot Coste-Sarguet',
+    author_email='philipp.weder@epfl.ch',
+    description='Implementation of the multi-level Monte Carlo method for option pricing',
     long_description=
     """
     # MLMC: Multi-Level Monte Carlo Method for Option Pricing
@@ -25,18 +25,26 @@ setup(
     pip install -e .
     ```
     """,
-    long_description_content_type='text/markdown',  # Description content type
-    url='https://github.com/philippweder/mlmc',  # URL to your package repository
-    packages=find_packages(),       # Automatically find all packages in the directory
-    install_requires=[              # List of dependencies required to run your package
-        # Add more dependencies as needed
+    long_description_content_type='text/markdown',
+    url='https://github.com/philippweder/mlmc',
+    packages=find_packages(),
+    python_requires='>=3.10',
+    install_requires=[
+        'numpy>=2.0',
+        'scipy>=1.14',
+        'matplotlib>=3.9',
+        'pandas>=2.2',
+        'numba>=0.60',
+        'tqdm>=4.67',
     ],
-    classifiers=[                   # Classifiers to categorize your package (optional)
+    classifiers=[
         'Development Status :: 3 - Alpha',
-        'Intended Audience :: Developers',
+        'Intended Audience :: Science/Research',
         'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.8',
-        # Add more classifiers as needed
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Topic :: Scientific/Engineering :: Mathematics',
     ],
 )
