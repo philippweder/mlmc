@@ -117,7 +117,6 @@ if __name__ == "__main__":
         type=int,
         help="Base for the number of samples.",
     )
-    parser.add_argument("--nseeds", "-s", type=int, default=1, help="Number of seeds.")
     parser.add_argument(
         "--nsamp_pilot",
         "-p",
@@ -132,5 +131,4 @@ if __name__ == "__main__":
         args.nsamp_base,
         args.nsamp_pilot,
         DATA_DIR,
-        args.nseeds,
     )
