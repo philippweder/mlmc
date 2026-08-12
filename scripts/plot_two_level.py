@@ -1,5 +1,4 @@
 import argparse
-from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.ticker import EngFormatter, LogFormatterSciNotation, LogFormatterMathtext, LogFormatterExponent, ScalarFormatter
 import numpy as np
